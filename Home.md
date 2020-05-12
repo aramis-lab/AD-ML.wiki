@@ -30,11 +30,11 @@ Note that this will run the experiments using the **latest versions** of Clinica
 # Details
 There are four mains steps: 
 
-1- **ADNI/AIBL/OASIS conversion:** In a terminal you need to use the command `clinica convert adni-to-bids` (or `adni-to-bids/oasis-to-bids`. You have to provide as inputs the directory containing the downloaded images, the directory containing all the .csv files provided, and the directory that will contain the output dataset in BIDS format. It is important that you do not modify the downloaded data.
+1- **ADNI/AIBL/OASIS conversion:** In a terminal you need to use the command `clinica convert adni-to-bids` (or `aibl-to-bids/oasis-to-bids`. You have to provide as inputs the directory containing the downloaded images, the directory containing all the CSV files provided, and the directory that will contain the output dataset in BIDS format. It is important that you do not modify the downloaded data.
 
 2- **Create subjects lists:** Here we provide a Python script that you have to personalize so that `adni_bids` and `subjects_path` variables point to your BIDS directory created at the previous step and to a subject directory that will contain the lists of subjects. You will obtain our default subject lists. The first list will contain all the subjects with a T1 image for the baseline visit while the second one will have all the subjects with both T1 and FDG PET scans also at baseline. In a second step, the lists containing the classes (diagnoses) that will be used for classification are generated.
 
 3- **Preprocessing pipelines:** In this text file you can find the Clinica commands that need to be executed for preprocessing images. 
 
-For T1 images, it will execute `clinica run t1-volume-new-template`. For that, you need to provide the BIDS directory, the CAPS directory that will contain your output, a name to identify your group of subjects and the .tsv file containing the list of subjects with a T1 image for the baseline (obtained at the previous step). 
+For T1 images, it will execute `clinica run t1-volume`. For that, you need to provide the BIDS directory, the CAPS directory that will contain your output, a name to identify your group of subjects and the TSV file containing the list of subjects with a T1 image for the baseline (obtained at the previous step). 
 
